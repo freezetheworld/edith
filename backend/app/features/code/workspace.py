@@ -62,7 +62,10 @@ def root(session_id: int | None = None) -> Path:
         return task
     raw = _stored() or settings.code_root
     try:
-        return Path(raw).expanduser().resolve()
+        path = Path(raw).expanduser().resolve()
+        if raw == settings.code_root:  # a server or CI runner has no ~/Desktop, and nothing can start in a missing folder
+            path.mkdir(parents=True, exist_ok=True)
+        return path
     except (OSError, RuntimeError):
         return DESKTOP.resolve()
 
