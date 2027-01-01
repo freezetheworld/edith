@@ -1,0 +1,15 @@
+# Long-term memory: one plugin for writing it, one for reading it back.
+
+[[plugins]]
+name = "tools.memory"
+title = "Remembering"
+summary = "Save and forget facts about you and your work."
+group = "Tools"
+modules = ["remember"]
+
+[[plugins]]
+name = "tools.recall"
+title = "Past chats"
+summary = "Search earlier conversations and get back full tool results."
+group = "Tools"
+modules = ["recall"]

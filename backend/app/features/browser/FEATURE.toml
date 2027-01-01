@@ -1,0 +1,32 @@
+# The agent's own browser (not the owner's Brave) and the Browser panel it plays in.
+
+[[plugins]]
+name = "tools.browser"
+title = "Agent browser"
+summary = "Drive its own browser. Provides the Browser panel."
+group = "Tools"
+modules = ["tools"]
+router = "router_api:router"
+gate = false
+
+[[plugins.panels]]
+id = "browser"
+title = "Browser"
+summary = "the live browser the agent is driving"
+order = 100
+icon = "browser"
+kind = "react:browser"
+wide = true
+auto_open_on = ["browser_read", "browser_open", "browser_click", "browser_type", "browser_press", "browser_act", "browser_scroll", "browser_wait", "browser_tabs", "browser_tab_new", "browser_tab_switch", "browser_tab_close", "browser_download", "browser_screenshot", "browser_items", "browser_note"]
+
+[[plugins]]
+name = "browser.ledger"
+title = "Removal check"
+summary = "Deletes and removals in the browser are checked on the page; the turn ends with the verified count, and an answer that claims more is sent back once."
+group = "Safety and limits"
+caution = "The agent can say it deleted things that are still there, and the answer stands."
+modules = ["ledger"]
+install = "ledger:setup"
+needs = ["store"]
+order = 136
+after = ["claims"]

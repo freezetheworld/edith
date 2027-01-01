@@ -1,0 +1,15 @@
+# Lessons from repeated failures and your corrections, and the Learning page's API.
+
+[[plugins]]
+name = "learning"
+tier = "extension"  # docs/53 Phase 3: off until switched on
+title = "Lessons"
+summary = "Turns repeated failures and your corrections into small lessons, tries them, and retires the ones that do not help."
+group = "Memory and tokens"
+caution = "Incidents stop being reviewed; lessons already learned keep working."
+modules = ["plugin", "apply"]   # apply registers the lessons prompt section
+install = "plugin:setup"
+needs = ["store"]
+router = "router:router"
+gate = false                    # the owner's Learning page stays reachable while the plugin is off
+order = 120

@@ -1,0 +1,10 @@
+# Messages you send while a turn is running.
+
+[[plugins]]
+name = "inbox"
+title = "Messages while working"
+summary = "Delivers what you send during a turn at safe moments, instead of waiting for the end."
+group = "Conversation"
+modules = ["plugin"]
+install = "plugin:install"
+order = 130   # first of the turn.end voters: what you said mid-turn comes before any loop policy

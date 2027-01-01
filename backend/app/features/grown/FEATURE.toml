@@ -1,0 +1,13 @@
+# The growth loop: lessons that keep coming back become capability packs on their own, after each turn (listed with
+# /grown). Unloading it stops the growth and takes the command and the routes away.
+
+[[plugins]]
+name = "grown"
+tier = "extension"  # docs/53 Phase 3: off until switched on
+title = "Growth drafts"
+summary = "Turns lessons that keep recurring into capability packs on its own, listed with /grown."
+install = "plugin:setup"
+group = "Memory and tokens"
+modules = ["commands"]
+router = "router:router"
+gate = true

@@ -1,0 +1,19 @@
+# Coding tools and the Changes panel that shows every edit they make.
+
+[[plugins]]
+name = "tools.code"
+title = "Code"
+summary = "Read, search, edit and run code in a project."
+group = "Tools"
+modules = ["tools"]
+router = "router:router"
+gate = false
+
+[[plugins.panels]]
+id = "changes"
+title = "Changes"
+summary = "the files the agent changed in this chat, one entry each, with the diff"
+order = 50
+icon = "diff"
+kind = "react:changes"
+auto_open_on = ["code_patch", "code_write"]

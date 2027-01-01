@@ -1,0 +1,19 @@
+# The panels plugin: the panel tool, the panels the agent publishes itself, and the Tools panel.
+
+[[plugins]]
+name = "panels"
+title = "Shared panels"
+summary = "Lets the agent open, close and move panels, with your choice always winning. Provides the Tools panel."
+group = "Conversation"
+modules = ["plugin", "publish"]
+router = "router:router"
+gate = false
+order = 30   # mounted with the core plugins: it owns registries at the heart of the loop
+
+[[plugins.panels]]
+id = "tools"
+title = "Tools"
+summary = "every tool step and model call, with timings, tokens and cost"
+order = 10
+icon = "wrench"
+kind = "react:tools"

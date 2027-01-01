@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "edith": {
+      "command": "python3",
+      "args": [
+        "ops/edith-mcp/server.py"
+      ],
+      "env": {
+        "SANCTUARY_URL": "http://127.0.0.1:4000",
+        "EDITH_DEFAULT_AUTONOMY": "yolo"
+      }
+    }
+  }
+}

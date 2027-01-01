@@ -1,0 +1,22 @@
+# The Design node of a /claude mission: the owner drops reference images into it and connects it to Claude. Only the
+# lead sees them (the sanctuary MCP tool design_refs) and turns them into the design plan; the crew never gets an image.
+
+[[plugins]]
+name = "tools.design"
+tier = "extension"  # docs/53 Phase 3: off until switched on
+title = "Design"
+summary = "A Design node for /claude missions: reference images only the lead Claude sees, and the design plan it writes from them."
+group = "Tools"
+modules = ["store"]
+router = "router:router"
+gate = true
+install = "plugin:install"
+order = 1010
+after = ["tools.orchestra"]  # it hooks the lead turn (orchestra spawn.LEAD_CONTEXT)
+
+[[plugins.nodes]]
+kind = "design"
+label = "Design"
+description = "A folder of reference images (drop, paste or upload). Connect it to Claude: only Claude sees them, and it writes the design plan."
+icon = "folder-open"
+singleton = true

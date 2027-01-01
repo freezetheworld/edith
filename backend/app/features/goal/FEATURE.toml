@@ -1,0 +1,11 @@
+# Working towards a /goal across turns.
+
+[[plugins]]
+name = "goal"
+title = "Goals and plans"
+summary = "Keeps working towards a /goal across turns, with a visible plan."
+group = "Conversation"
+modules = ["plugin"]   # goal_complete, goal_blocked, plan_set, /goal and the goal prompt section
+install = "plugin:install"
+order = 160
+after = ["verify"]     # a failed check comes first, and goal sees the turn already continuing

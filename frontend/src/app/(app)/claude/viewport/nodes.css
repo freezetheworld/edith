@@ -1,0 +1,120 @@
+/* The look of the /claude Map: the canvas backdrop, the glass node cards, the light that runs round a working node, and
+   the live tool line. Kept apart from canvas.tsx's logic so the look can change without touching pan/zoom/fit. */
+
+@property --node-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* ---------- Canvas backdrop: a quiet neutral charcoal, a step lighter than the page's black, with faint dots that
+   pan and zoom with the board. No colour of its own: colour belongs to the orbs and the live edges. */
+
+.claude-canvas {
+  --canvas-base: #f7f7f8;
+  --canvas-dot: rgb(0 0 0 / 0.12);
+  --node-bg: #ffffff;
+  --node-line: rgb(0 0 0 / 0.07);
+  --node-edge: rgb(0 0 0 / 0.1);
+  --node-edge-hover: rgb(0 0 0 / 0.2);
+  --node-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 10px 28px -16px rgb(0 0 0 / 0.25);
+  background-color: var(--canvas-base);
+}
+.dark .claude-canvas {
+  --canvas-base: #0f0f11;
+  --canvas-dot: rgb(255 255 255 / 0.07);
+  --node-bg: #17171a;
+  --node-line: rgb(255 255 255 / 0.06);
+  --node-edge: rgb(255 255 255 / 0.08);
+  --node-edge-hover: rgb(255 255 255 / 0.18);
+  --node-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 12px 30px -14px rgb(0 0 0 / 0.7);
+}
+
+.claude-canvas .canvas-grid {
+  background-image: radial-gradient(circle at center, var(--canvas-dot) 1px, transparent 1.4px);
+}
+
+/* ---------- Node cards. */
+
+@keyframes node-spin { to { --node-angle: 360deg; } }
+@keyframes node-waiting { 50% { box-shadow: var(--node-shadow), 0 0 0 5px rgb(255 204 0 / 0.14), 0 0 34px -6px rgb(255 204 0 / 0.5); } }
+@keyframes tool-swap { from { opacity: 0; translate: 0 4px; } }
+@keyframes tool-caret { 0%, 45% { opacity: 0.7; } 55%, 100% { opacity: 0; } }
+
+.tool-swap { animation: tool-swap 320ms var(--motion-ease); }
+.tool-caret { animation: tool-caret 1s steps(1) infinite; }
+
+.node-card {
+  background: var(--node-bg);
+  border-color: var(--node-edge);
+  box-shadow: var(--node-shadow);
+}
+.node-card:hover { border-color: var(--node-edge-hover); }
+/* The agent's own colour washes down from behind its orb. */
+.node-card .node-tint {
+  background: radial-gradient(60% 80% at 50% 0%, color-mix(in oklab, var(--node-c1, #1b5dff) 14%, transparent), transparent 75%);
+  opacity: 1;
+  transition: opacity 400ms var(--motion-ease);
+}
+.node-card:not(.node-live) .node-tint { opacity: 0; }
+
+.node-card.node-selected {
+  border-color: color-mix(in oklab, var(--brand) 75%, transparent);
+  box-shadow: var(--node-shadow), 0 0 0 1px var(--brand), 0 0 0 6px rgb(27 93 255 / 0.18), 0 20px 44px -14px rgb(27 93 255 / 0.5);
+}
+.node-card.node-waiting {
+  border-color: rgb(255 204 0 / 0.5);
+  animation: node-waiting 2.2s ease-in-out infinite;
+}
+
+/* A working node wears a light that travels round its border, in the agent's own orb colours. */
+.node-live::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--node-angle), transparent 0 55%, var(--node-c1) 76%, var(--node-c2) 90%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: node-spin 3s linear infinite;
+  pointer-events: none;
+}
+.node-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 0 36px -12px color-mix(in oklab, var(--node-c1) 45%, transparent);
+  pointer-events: none;
+}
+
+/* ---------- Floating controls. */
+
+.claude-canvas .hud {
+  background: var(--node-bg);
+  border: 1px solid var(--node-edge);
+  box-shadow: var(--node-shadow);
+}
+.claude-canvas .hud-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.75rem;
+  min-width: 1.75rem;
+  border-radius: 0.5rem;
+  color: var(--muted-foreground);
+  transition: background-color var(--motion-duration-fast) var(--motion-ease), color var(--motion-duration-fast) var(--motion-ease);
+}
+.claude-canvas .hud-btn:hover { background: var(--accent); color: var(--foreground); }
+.claude-canvas .hud-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+
+/* ---------- Motion off. */
+
+html[data-motion-level="off"] :is(.node-live, .node-waiting, .tool-swap, .tool-caret),
+html[data-motion-level="off"] .node-live::before { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .node-live::before, .node-waiting, .tool-swap, .tool-caret { animation: none; }
+}

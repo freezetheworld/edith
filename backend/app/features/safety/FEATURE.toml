@@ -1,0 +1,12 @@
+# What the agent may do alone. Unloading it leaves a refusal behind, so removing the check never removes the limits.
+
+[[plugins]]
+name = "policy"
+title = "Permissions"
+summary = "Decides what the agent may do by itself in each mode. Without it, every tool is refused."
+group = "Core"
+modules = ["plugin"]
+install = "plugin:setup"
+needs = ["approve"]
+order = 90
+required = true

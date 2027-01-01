@@ -1,0 +1,10 @@
+# Naming new chats.
+
+[[plugins]]
+name = "title"
+title = "Chat titles"
+summary = "Names new chats from what they're about."
+group = "Conversation"
+modules = ["plugin"]
+install = "plugin:install"
+order = 170

@@ -1,0 +1,12 @@
+# Self-growing skills (docs/35): after you work out a multi-step task on a website, EDITH keeps the steps as a vault
+# skill and offers it the next time you ask. Switching it off stops new capture; skills already saved keep working.
+
+[[plugins]]
+name = "skills"
+title = "Self-growing skills"
+summary = "Keeps a successful multi-step browser task as a reusable skill, and surfaces a matching one when you ask again."
+group = "Memory and tokens"
+caution = "No new skills are captured; skills already saved keep working."
+modules = ["plugin"]
+install = "plugin:install"
+order = 125

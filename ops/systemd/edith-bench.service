@@ -1,0 +1,12 @@
+# docs/53 Phase 2: the nightly bench run. Copy both files to ~/.config/systemd/user/, set the provider and model below,
+# then: systemctl --user enable --now edith-bench.timer
+[Unit]
+Description=EDITH-Bench nightly run (web suite, 3 runs per task)
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/edith_community
+Environment=EDITH_BENCH_PROVIDER=1
+Environment=EDITH_BENCH_MODEL=deepseek-flash
+ExecStart=/bin/sh -c 'backend/.venv/bin/python training/evals/web/run.py --runs 3 --provider $EDITH_BENCH_PROVIDER --model $EDITH_BENCH_MODEL && python3 benchmark/stats.py training/evals/web/results/latest.jsonl'
+TimeoutStartSec=6h

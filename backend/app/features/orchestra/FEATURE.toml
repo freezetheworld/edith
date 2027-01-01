@@ -1,0 +1,12 @@
+# Claude leads a mission: it plans, EDITH's crew builds in git worktrees, and the /claude page watches it live.
+
+[[plugins]]
+name = "tools.orchestra"
+tier = "extension"  # docs/53 Phase 3: off until switched on
+title = "Orchestra"
+summary = "Missions where Claude plans and EDITH's crew builds, each writing agent in its own git worktree; the /claude page."
+group = "Tools"
+modules = ["models", "tickets"]
+router = "router:router"
+gate = true
+install = "plugin:install"

@@ -1,0 +1,22 @@
+# Limits on one run: steps, and tokens per chat and per day.
+
+[[plugins]]
+name = "budget"
+title = "Step budget"
+summary = "Warns the agent before it runs out of steps, extends real progress, and ends with a handoff."
+group = "Safety and limits"
+caution = "Chats stop at the step limit with an error, with no warning and no handoff."
+modules = ["budget"]
+install = "budget:setup"
+needs = ["tokens_used"]
+order = 60
+
+[[plugins]]
+name = "guardrails"
+title = "Token ceilings"
+summary = "Warns at 80% of the token limits per chat and per day, and can stop the run."
+group = "Safety and limits"
+caution = "Token limits per chat and per day stop being checked."
+modules = ["guardrails"]
+install = "guardrails:install"
+order = 80

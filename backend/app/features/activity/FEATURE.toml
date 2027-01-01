@@ -1,0 +1,10 @@
+# Activity: everything EDITH changed about herself on her own (memories, skills, packs, lessons), with undo. The
+# journal itself is app/foundation/journal.py, written by each feature at its write points.
+
+[[plugins]]
+name = "activity"
+title = "Activity"
+summary = "Shows what EDITH did by herself, with what it was before and a way to undo it."
+group = "Memory and tokens"
+modules = ["commands"]
+router = "router:router"

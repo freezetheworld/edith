@@ -1,0 +1,8 @@
+# Custom agent modes the owner can create; EDITH herself stays locked.
+
+[[plugins]]
+name = "tools.modes"
+title = "Agent modes"
+summary = "List, create, change, duplicate and delete custom agent modes; EDITH stays locked."
+group = "Tools"
+modules = ["tools"]

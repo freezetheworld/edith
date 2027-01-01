@@ -1,0 +1,2 @@
+# Trajectories can quote the owner's vault and paths: they stay on this machine.
+*.jsonl

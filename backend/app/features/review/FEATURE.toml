@@ -1,0 +1,35 @@
+# Reasons to send the agent back before a turn ends: claims no tool backs, a second look at the answer, and checks after code edits.
+
+[[plugins]]
+name = "claims"
+title = "Claims check"
+summary = "An answer that says a file was written is sent back once if no tool call touched that file."
+group = "Safety and limits"
+caution = "The agent can say it saved or wrote something it never did, and the answer stands."
+modules = ["claims"]
+install = "claims:setup"
+needs = ["store"]
+order = 135
+after = ["inbox"]      # your own mid-turn words come first
+
+[[plugins]]
+name = "critic"
+title = "Second look"
+summary = "With /critic on in a chat, reviews the final answer and sends real problems back to fix."
+group = "Safety and limits"
+modules = ["critic"]   # the /critic command
+install = "critic:setup"
+needs = ["store"]
+order = 140
+after = ["inbox"]      # your own mid-turn words come first
+
+[[plugins]]
+name = "verify"
+title = "Check before finishing"
+summary = "After code edits, runs checks and sends failures back to the agent before the turn ends."
+group = "Safety and limits"
+caution = "The agent can finish with code that doesn't compile, without being sent back."
+modules = ["verify"]
+install = "verify:install"
+order = 150
+after = ["critic"]     # the critic's fixes get verified too

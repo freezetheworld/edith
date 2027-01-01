@@ -1,0 +1,20 @@
+# The terminals plugin records what the agent runs; the panel shows it live (the recorder checks for its panel).
+
+[[plugins]]
+name = "terminals"
+tier = "extension"  # docs/53 Phase 3: off until switched on
+title = "Terminals"
+summary = "Shows every command the agent runs and its output, live. Off, commands still run but aren't recorded."
+group = "Conversation"
+router = "router:router"
+gate = false
+order = 40
+
+[[plugins.panels]]
+id = "terminals"
+title = "Terminals"
+summary = "every command you run and its output, live"
+order = 20
+icon = "terminal"
+kind = "react:terminals"
+auto_open_on = ["shell_run", "py_run", "code_run", "proc_start"]

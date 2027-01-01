@@ -1,0 +1,3 @@
+#!/bin/sh
+# Install: git config core.hooksPath scripts/hooks
+exec python3 scripts/scan-secrets.py --staged

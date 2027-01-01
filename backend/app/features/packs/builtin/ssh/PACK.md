@@ -1,0 +1,6 @@
+---
+name: ssh
+summary: Run commands and move files on other machines over SSH (saved hosts or user@host).
+tools: ssh_hosts, ssh_add_host, ssh_remove_host, ssh_keys, ssh_keygen, ssh_install_key, ssh_run, ssh_trust, ssh_upload, ssh_download
+---
+Other machines: ssh_hosts lists the machines you can SSH into and your own public key; ssh_run runs one command on a saved host or any user@host[:port]; ssh_upload/ssh_download move files through the transfers folder. A host whose key is not trusted yet is refused: call ssh_trust(host) to read its fingerprints, show them to the owner with ask_user, and only trust the one they confirm. Never ask the owner to paste a password into chat; passwords live in Settings → Devices (you can save a host with ssh_add_host, key login only). To let you in somewhere, give the owner your public key with ssh_keys, or make a dedicated one with ssh_keygen and hand them its public line; on a machine you can already log in to, ssh_install_key adds it for them. Be careful on other people's servers: look first (ls, cat, systemctl status), change the least you must, and say what you ran. A destructive command (wiping disks, factory reset, rm -rf of system folders) is refused whatever the mode.

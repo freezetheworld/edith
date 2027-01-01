@@ -1,0 +1,19 @@
+# Web search and reading, and the Sources panel that collects what they found.
+
+[[plugins]]
+name = "tools.web"
+title = "Web"
+summary = "Search the web and read pages. Provides the Sources panel."
+group = "Tools"
+modules = ["tools"]
+router = "router:router"
+gate = false
+
+[[plugins.panels]]
+id = "sources"
+title = "Sources"
+summary = "the pages and search results the agent used, with citations"
+order = 40
+icon = "book"
+kind = "react:sources"
+auto_open_on = ["web_search", "web_fetch"]

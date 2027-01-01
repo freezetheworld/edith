@@ -1,0 +1,518 @@
+@import "tailwindcss";
+@import "../styles/motion.css";
+@import "../styles/lively.css";
+@import "../styles/composer.css";
+
+/* Seven-segment readout for the analytics dials (DSEG7, SIL OFL 1.1; see public/fonts/DSEG-LICENSE.txt). */
+@font-face {
+  font-family: "DSEG7";
+  src: url("/fonts/dseg7-classic-bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Iconsax palette, light: white canvas, black ink, #e3e3e3 hairlines, #1b5dff accent. */
+  --scrollbar-thumb: --alpha(var(--color-black) / 18%);
+  --scrollbar-thumb-hover: --alpha(var(--color-black) / 38%);
+  --sidebar: #ffffff;
+  --border: #e3e3e3;
+  --border-strong: #cfcfcf;
+  --divider: #ececec; /* the light line between a chat and its panels */
+  --destructive-foreground: #b8101f;
+  --info: #1b5dff;
+  --info-foreground: #1b4fd6;
+  --success: #22c55e;
+  --success-foreground: #15803d;
+  --warning: #ffcc00;
+  --warning-foreground: #a16207;
+  --accent: rgb(0 0 0 / 5%);
+  --accent-foreground: #000000;
+  --background: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --destructive: #e2162a;
+  --foreground: #000000;
+  --input: #e3e3e3;
+  --muted: rgb(0 0 0 / 4%);
+  --muted-foreground: rgb(0 0 0 / 62%);
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  /* Primary actions are a solid ink pill (black here, white in dark), like Iconsax's selected chips. */
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --ring: #1b5dff;
+  --secondary: rgb(0 0 0 / 5%);
+  --secondary-foreground: #000000;
+  /* Charts take the Iconsax gradient colours, one per series. */
+  --chart-1: #1b5dff;
+  --chart-2: #22c55e;
+  --chart-3: #f66315;
+  --chart-4: #fc0197;
+  --chart-5: #02defc;
+  --code: #ffffff;
+  --code-foreground: var(--foreground);
+  --code-highlight: rgb(0 0 0 / 4%);
+  --radius: 0.75rem;
+  --sidebar-accent: rgb(0 0 0 / 5%);
+  --sidebar-accent-foreground: #000000;
+  --sidebar-border: #e3e3e3;
+  --sidebar-foreground: rgb(0 0 0 / 55%);
+  --sidebar-primary: #000000;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-ring: #1b5dff;
+  /* Studio brand: Iconsax blue, used sparingly for "the next thing to do". */
+  --brand: #1b5dff;
+  --brand-foreground: #ffffff;
+  --brand-soft: rgb(27 93 255 / 10%);
+  --chart-bar: #1b5dff;
+  --chart-bar-muted: rgb(27 93 255 / 18%);
+}
+
+
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-sidebar: var(--sidebar);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-divider: var(--divider);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-digital: "DSEG7", var(--font-geist-mono);
+  --animate-caret-blink: 1s ease-out infinite caret-blink;
+  --animate-toast-success-odd: toast-success-odd var(--motion-duration-normal) var(--motion-ease);
+  --animate-toast-success-even: toast-success-even var(--motion-duration-normal) var(--motion-ease);
+  --animate-toast-error-odd: toast-error-odd var(--motion-duration-normal) var(--motion-ease);
+  --animate-toast-error-even: toast-error-even var(--motion-duration-normal) var(--motion-ease);
+  --font-heading: var(--font-heading);
+  --font-voice: var(--font-voice);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-code-highlight: var(--code-highlight);
+  --code-foreground: var(--code-foreground);
+  --color-code: var(--code);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-ring: var(--ring);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-input: var(--input);
+  --color-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-background: var(--background);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning: var(--warning);
+  --color-success-foreground: var(--success-foreground);
+  --color-success: var(--success);
+  --color-info-foreground: var(--info-foreground);
+  --color-info: var(--info);
+  --color-destructive-foreground: var(--destructive-foreground);
+  /* Iconsax shape: 7px chips, 10px tab items, 12px controls and cards, 14-15px panels and dialogs. Buttons are pills. */
+  --radius-sm: 0.4375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: var(--radius);
+  --radius-xl: 0.875rem;
+  --radius-2xl: 0.9375rem;
+  --radius-3xl: 1.25rem;
+  --radius-4xl: 1.5rem;
+  /* Compact type: 11 caption, 12 label, 13 body, 15 emphasis, 17 section, 20 page title. text-base stays 16px:
+     only touch-size controls use it, where anything smaller makes iOS zoom the page. */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-lg: 0.9375rem;
+  --text-lg--line-height: 1.375rem;
+  --text-xl: 1.0625rem;
+  --text-xl--line-height: 1.5rem;
+  --text-2xl: 1.25rem;
+  --text-2xl--line-height: 1.75rem;
+  --text-3xl: 1.5rem;
+  --text-3xl--line-height: 2rem;
+  @keyframes caret-blink {
+  0%, 70%, to {
+    opacity: 1;
+    }
+  20%, 50% {
+    opacity: 0;
+    }
+  }
+  @keyframes toast-success-odd {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+  }
+  @keyframes toast-error-odd {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+  }
+  @keyframes toast-success-even {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+  }
+  @keyframes toast-error-even {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+  }
+}
+
+
+
+@keyframes toolbar-panel-in {
+  from { opacity: 0; transform: translateX(1.5rem); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes toolbar-panel-out {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(1.5rem); }
+}
+
+@keyframes live-ping {
+  0% { transform: scale(1); opacity: 0.55; }
+  80%, 100% { transform: scale(2.4); opacity: 0; }
+}
+
+.live-ping {
+  animation: live-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-ping { animation: none; }
+}
+
+/* Iconsax gradient button: six blurred colour blobs behind a glass sheen. At rest they sit in the middle of the
+   pill and fade to black at its ends; hover swells them slightly. */
+.btn-gradient-blobs {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  transition: transform var(--motion-duration-enter) var(--motion-ease);
+}
+
+.btn-gradient-blobs > span {
+  position: absolute;
+  width: 90px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(14px);
+}
+
+.btn-gradient-blobs > span:nth-child(1) { background: #02defc; transform: translateX(-105%); }
+.btn-gradient-blobs > span:nth-child(2) { background: #7ffe00; transform: translateX(-70%); }
+.btn-gradient-blobs > span:nth-child(3) { background: #fdf301; transform: translateX(-25%); }
+.btn-gradient-blobs > span:nth-child(4) { background: #f66315; transform: translateX(15%); }
+.btn-gradient-blobs > span:nth-child(5) { background: #fc0197; transform: translateX(60%); }
+.btn-gradient-blobs > span:nth-child(6) { background: #fe9efb; transform: translateX(95%); }
+
+/* Like iconsax.io, the blobs never settle: each glides to another spot within one blob's size about every two
+   seconds. Iconsax picks the spots at random from a timer; here each blob loops through its own fixed spots, and
+   the loops differ in length so the colours keep mixing differently. `translate` moves them without touching the
+   spread their `transform` sets. */
+/* On a round icon button the blobs shrink with it, so it shows a mix of colours rather than one at a time. */
+.btn-gradient-small .btn-gradient-blobs > span {
+  width: 22px;
+  filter: blur(5px);
+}
+
+@keyframes btn-blob-drift-a {
+  0%, 100% { translate: 0 0; }
+  17% { translate: 60% -70%; }
+  33% { translate: -40% 55%; }
+  50% { translate: 85% 30%; }
+  67% { translate: -75% -45%; }
+  83% { translate: 25% 80%; }
+}
+
+@keyframes btn-blob-drift-b {
+  0%, 100% { translate: 0 0; }
+  20% { translate: -80% 40%; }
+  40% { translate: 50% -85%; }
+  60% { translate: -30% -20%; }
+  80% { translate: 70% 60%; }
+}
+
+@keyframes btn-blob-drift-c {
+  0%, 100% { translate: 0 0; }
+  14% { translate: 45% 65%; }
+  29% { translate: -90% -30%; }
+  43% { translate: 20% -75%; }
+  57% { translate: 75% 15%; }
+  71% { translate: -55% 85%; }
+  86% { translate: -15% -60%; }
+}
+
+.btn-gradient-blobs > span {
+  animation: btn-blob-drift-a 12s ease-in-out infinite;
+}
+
+.btn-gradient-blobs > span:nth-child(2) { animation-name: btn-blob-drift-b; animation-duration: 10s; animation-delay: -3s; }
+.btn-gradient-blobs > span:nth-child(3) { animation-name: btn-blob-drift-c; animation-duration: 14s; animation-delay: -6s; }
+.btn-gradient-blobs > span:nth-child(4) { animation-duration: 11s; animation-delay: -8s; animation-direction: reverse; }
+.btn-gradient-blobs > span:nth-child(5) { animation-name: btn-blob-drift-b; animation-duration: 13s; animation-delay: -2s; animation-direction: reverse; }
+.btn-gradient-blobs > span:nth-child(6) { animation-name: btn-blob-drift-c; animation-duration: 15s; animation-delay: -10s; animation-direction: reverse; }
+
+.btn-gradient-blobs::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(103.46% 134.6% at 64.66% 50%, rgb(217 217 217 / 0) 27.37%, rgb(217 217 217 / 0.3) 100%);
+}
+
+[data-slot="button"]:hover > .btn-gradient-blobs {
+  transform: scale(1.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-gradient-blobs { transition: none; }
+  .btn-gradient-blobs > span { animation: none; }
+}
+
+/* Cue's composer: the gradient button's colours drifting slowly behind what is typed. Kept cheap: each blob is a
+   radial gradient (no blur filter to repaint), only `translate` animates, so the compositor moves them without
+   painting, and `contain` keeps the layer from touching the page's layout. The member can pause or hide it; hidden
+   tabs and reduced motion stop it. */
+.composer-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  contain: strict;
+  opacity: 0.32;
+  transition: opacity var(--motion-duration-enter) var(--motion-ease);
+}
+.dark .composer-glow { opacity: 0.4; }
+.composer-glow > span {
+  position: absolute;
+  top: 50%;
+  width: 45%;
+  aspect-ratio: 1;
+  margin-top: -22.5%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--blob), transparent);
+  animation: btn-blob-drift-a 22s ease-in-out infinite;
+}
+.composer-glow > span:nth-child(1) { --blob: #02defc; left: -12%; }
+.composer-glow > span:nth-child(2) { --blob: #7ffe00; left: 6%; animation-name: btn-blob-drift-b; animation-duration: 19s; animation-delay: -5s; }
+.composer-glow > span:nth-child(3) { --blob: #fdf301; left: 24%; animation-name: btn-blob-drift-c; animation-duration: 26s; animation-delay: -11s; }
+.composer-glow > span:nth-child(4) { --blob: #f66315; left: 42%; animation-duration: 21s; animation-delay: -14s; animation-direction: reverse; }
+.composer-glow > span:nth-child(5) { --blob: #fc0197; left: 60%; animation-name: btn-blob-drift-b; animation-duration: 24s; animation-delay: -3s; animation-direction: reverse; }
+.composer-glow > span:nth-child(6) { --blob: #fe9efb; left: 76%; animation-name: btn-blob-drift-c; animation-duration: 28s; animation-delay: -18s; animation-direction: reverse; }
+.composer-glow[data-paused] > span { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .composer-glow { transition: none; }
+  .composer-glow > span { animation: none; }
+}
+
+.dark {
+  /* Iconsax palette, dark: pure black, white ink, #1b1b1b hairlines. */
+  --scrollbar-thumb: rgb(255 255 255 / 14%);
+  --scrollbar-thumb-hover: rgb(255 255 255 / 32%);
+  --destructive-foreground: #ff5c6c;
+  --info: #1b5dff;
+  --info-foreground: #6b97ff;
+  --success: #22c55e;
+  --success-foreground: #4ade80;
+  --warning: #ffcc00;
+  --warning-foreground: #ffdb4d;
+  --accent: rgb(255 255 255 / 10%);
+  --accent-foreground: #ffffff;
+  --background: #000000;
+  --border: #1b1b1b;
+  --border-strong: #2e2e2e;
+  --divider: #3a3a3a; /* lighter than the card, so the chat/panel split reads */
+  --card: #000000;
+  --card-foreground: #ffffff;
+  --destructive: #e2162a;
+  --foreground: #ffffff;
+  --input: #1b1b1b;
+  --muted: rgb(255 255 255 / 6%);
+  --muted-foreground: rgb(255 255 255 / 64%);
+  --popover: #000000;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --ring: #1b5dff;
+  --secondary: #1b1b1b;
+  --secondary-foreground: #ffffff;
+  --chart-1: #1b5dff;
+  --chart-2: #7ffe00;
+  --chart-3: #f66315;
+  --chart-4: #fc0197;
+  --chart-5: #02defc;
+  --code: #0a0a0a;
+  --code-foreground: var(--foreground);
+  --code-highlight: rgb(255 255 255 / 6%);
+  --sidebar: #000000;
+  --sidebar-accent: rgb(255 255 255 / 10%);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1b1b1b;
+  --sidebar-foreground: rgb(255 255 255 / 60%);
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-ring: #1b5dff;
+  --brand: #1b5dff;
+  --brand-foreground: #ffffff;
+  --brand-soft: rgb(27 93 255 / 20%);
+  --chart-bar: #5b8cff;
+  --chart-bar-muted: rgb(91 140 255 / 22%);
+}
+
+/* The Claude panel wears Claude's own brand inside Sanctuary: warm paper/charcoal, clay, and a serif for prose.
+   Scoped to the panel so the rest of the dashboard keeps the Iconsax theme. Palette taken from anthropic.com's
+   public CSS (ink #141413, paper #faf9f5, cream #f0eee6, clay #d97757, slate #262624). */
+.claude-theme {
+  --background: #262624;
+  --card: #262624;
+  --foreground: #faf9f5;
+  --muted: #30302e;
+  --muted-foreground: #b0aea5;
+  --border: #3d3d3a;
+  --border-strong: #5e5d59;
+  --input: #3d3d3a;
+  --accent: rgb(217 119 87 / 12%);
+  --accent-foreground: #faf9f5;
+  --secondary: #30302e;
+  --secondary-foreground: #faf9f5;
+  --primary: #d97757;
+  --primary-foreground: #141413;
+  --ring: #d97757;
+  --brand: #d97757;
+  --brand-foreground: #141413;
+  --brand-soft: rgb(217 119 87 / 16%);
+  --code: #1f1e1d;
+  --code-highlight: rgb(250 249 245 / 6%);
+  --destructive-foreground: #e88c7d;
+  --success-foreground: #a3b88a;
+  --warning-foreground: #e3b341;
+  --info-foreground: #90c3f6;
+  --claude-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+}
+
+html:not(.dark) .claude-theme {
+  --background: #faf9f5;
+  --card: #faf9f5;
+  --foreground: #141413;
+  --muted: #f0eee6;
+  --muted-foreground: #5e5d59;
+  --border: #e8e6dc;
+  --border-strong: #d1cfc5;
+  --input: #d1cfc5;
+  --accent: rgb(217 119 87 / 10%);
+  --accent-foreground: #141413;
+  --secondary: #f0eee6;
+  --secondary-foreground: #141413;
+  --primary: #141413;
+  --primary-foreground: #faf9f5;
+  --ring: #d97757;
+  --brand: #d97757;
+  --brand-foreground: #141413;
+  --brand-soft: rgb(217 119 87 / 12%);
+  --code: #f5f4ed;
+  --code-highlight: rgb(20 20 19 / 5%);
+  --destructive-foreground: #bf4d43;
+  --success-foreground: #566b3f;
+  --warning-foreground: #8a5a00;
+  --info-foreground: #184f95;
+}
+
+.claude-theme .claude-prose {
+  font-family: var(--claude-serif);
+  letter-spacing: -0.005em;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--font-mono);
+  }
+  html {
+    @apply font-sans;
+  }
+
+  /* One scrollbar everywhere, in both themes: slim, rounded, no track. Colours come from --scrollbar-thumb above.
+     Chromium and Safari draw it from the ::-webkit-scrollbar rules. Firefox has no such rules, so it gets the
+     standard properties; they are kept away from Chromium, where they would switch the rounded thumb off. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    min-height: 36px;
+    min-width: 36px;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-color: var(--scrollbar-thumb);
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover,
+  ::-webkit-scrollbar-thumb:active {
+    border-width: 2px;
+    background-color: var(--scrollbar-thumb-hover);
+  }
+  @supports (-moz-appearance: none) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+    }
+  }
+}
+
+/* Where the agent last clicked in the browser: one ring that grows and fades, then stays gone. */
+@keyframes agent-ping {
+  0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+}
+.agent-ping { animation: agent-ping 1.1s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) { .agent-ping { animation: none; opacity: 0.6; } }
+
+/* The browser's presence edge: while the agent drives, the frame breathes in the brand blue; when you take control it holds solid. */
+@keyframes stage-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50% { box-shadow: 0 0 0 3px var(--brand-soft); }
+}
+.stage-presence { animation: stage-breathe 2.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .stage-presence { animation: none; box-shadow: 0 0 0 2px var(--brand-soft); } }

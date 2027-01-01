@@ -1,0 +1,29 @@
+# Claude Code as a sub-agent EDITH can delegate to, and the panel that shows the session.
+
+[[plugins]]
+name = "tools.claude"
+tier = "extension"  # docs/53 Phase 3: off until switched on
+title = "Claude"
+summary = "Lets EDITH hand a task to Claude Code, wait for the answer, and continue the same session. Provides the Claude panel."
+group = "Tools"
+modules = ["tools"]
+router = "router:router"
+gate = true
+install = "plugin:install"
+
+[[plugins.panels]]
+id = "claude"
+title = "Claude"
+summary = "the Claude Code session EDITH is talking to: her prompts, Claude's tools and replies"
+order = 65
+icon = "sparkles"
+kind = "react:claude"
+auto_open_on = ["claude_ask"]
+
+# The lead of a /claude mission (docs/31): the owner adds this node from the Nodes panel; selecting it opens Claude's sheet.
+[[plugins.nodes]]
+kind = "claude"
+label = "Claude Code"
+description = "The lead. Plans the mission, spawns its team, hands out tickets and keeps the work moving."
+icon = "sparkles"
+singleton = true

@@ -1,0 +1,17 @@
+# Channels: talk to EDITH from WhatsApp, and later Telegram / SMS / mail (docs/53-whatsapp-channel.md).
+#
+# `auth = "own"` for the same reason as mobile: the webhook route is public (the secret in its URL is the auth), while
+# the /channels window routes check the dashboard's API token themselves. `commands.py` registers the one thing the
+# kernel can unload (tests/agent/test_plugins.py expects every plugin to own something).
+
+[[plugins]]
+name = "channels"
+title = "Channels"
+summary = "Talk to EDITH from WhatsApp and more: a webhook in, an allow-list of senders, each sender in their own chat, and her reply back out."
+tier = "extension"   # docs/55: off on a fresh install; an upgraded install keeps it on
+group = "Conversation"
+modules = ["models", "commands", "outbound"]
+install = "outbound:install"   # the live_bus watcher: sends a chat's final reply back to WhatsApp
+router = "router:routes"        # /channels (dashboard token) + /channels/whatsapp/hook/{secret} (own auth)
+auth = "own"
+order = 26   # just after mobile: both mount a facade the dashboard's token would lock out

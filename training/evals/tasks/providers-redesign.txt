@@ -1,0 +1,1 @@
+http://localhost:3100/settings/ai-providers design this page of sanctuary (where you live remember this) so that the carsd of the providers are better designed, better layout, spacy fancy modern design for the cards, the buttosn check what buttons can move inside the modal that opens when the user clicks on details

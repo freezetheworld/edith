@@ -1,0 +1,8 @@
+# Other machines over SSH.
+
+[[plugins]]
+name = "tools.ssh"
+title = "SSH"
+summary = "Run commands and copy files on other machines."
+group = "Tools"
+modules = ["tools"]

@@ -1,0 +1,10 @@
+[Unit]
+Description=EDITH-Bench every night at 03:00
+
+[Timer]
+OnCalendar=*-*-* 03:00
+Persistent=true
+RandomizedDelaySec=15min
+
+[Install]
+WantedBy=timers.target

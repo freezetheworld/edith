@@ -1,0 +1,9 @@
+# Scheduled work.
+
+[[plugins]]
+name = "tools.schedule"
+title = "Schedules"
+summary = "Set, list and remove scheduled work."
+group = "Tools"
+modules = ["tools"]
+router = "router:router"         # /api/v1/schedules: the navbar calendar modal

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sanctuary Notch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="island" data-view="idle">
+  <div class="aura"></div>
+  <div class="body">
+    <div class="ring"></div>
+    <div class="glow" id="glow"></div>
+    <div id="toasts"></div>
+
+    <!-- idle: just the pill (a blue pulse appears when something is unread) -->
+    <div class="layer idle"><span class="unread-dot" id="idleDot"></span></div>
+
+    <!-- live: a quiet "ears" strip while music plays or the agent works -->
+    <div class="layer live" id="live">
+      <div class="ear left"><div class="mini-art" id="miniArt"></div></div>
+      <div class="ear right">
+        <div class="orb" id="orb"><i></i><i></i><i></i></div>
+        <div class="eq" id="eq"><i></i><i></i><i></i><i></i></div>
+        <div class="badge" id="badge">0</div>
+      </div>
+    </div>
+
+    <!-- peek: a notification that slides out of the notch -->
+    <div class="layer peek" id="peek">
+      <div class="peek-art" id="peekArt"><span class="ripple"></span><span class="ripple r2"></span><div class="peek-icon" id="peekIcon"></div></div>
+      <div class="peek-text">
+        <div class="peek-kicker"><span id="peekKicker"></span><span class="peek-count" id="peekCount"></span></div>
+        <div class="peek-title" id="peekTitle"></div>
+        <div class="peek-body" id="peekBody"></div>
+        <div class="peek-actions" id="peekActions"></div>
+      </div>
+      <div class="peek-timer" id="peekTimer"><i></i></div>
+    </div>
+
+    <!-- full: time, music, calendar -->
+    <div class="layer full" id="full">
+      <div class="bar">
+        <div class="clock">
+          <div class="time" id="clockTime">--:--</div>
+          <div class="date" id="clockDate"></div>
+        </div>
+        <span class="conn" id="conn" title="Sanctuary connection"></span>
+        <div class="spacer"></div>
+        <button class="ask-btn" id="btnAsk" title="Ask Sanctuary"><span id="askIcon"></span>Ask</button>
+        <button class="icon-btn" id="btnPin" title="Keep open (Esc to close)"></button>
+        <button class="icon-btn" id="btnOpen" title="Open Sanctuary"></button>
+        <button class="icon-btn" id="btnClose" title="Collapse"></button>
+      </div>
+
+      <div class="cols">
+        <div class="card media" id="mediaCard">
+          <div class="media-glow" id="mediaGlow"></div>
+          <div class="media-top">
+            <div class="art" id="art"><div class="art-empty" id="artEmpty"></div></div>
+            <div class="meta">
+              <div class="source" id="mSource"></div>
+              <div class="title" id="mTitle">Nothing playing</div>
+              <div class="artist" id="mArtist">Play something on Spotify or YouTube</div>
+            </div>
+          </div>
+          <div class="progress" id="progress">
+            <div class="track"><div class="fill" id="pFill"></div><div class="knob" id="pKnob"></div></div>
+            <div class="times"><span id="tNow">0:00</span><span id="tLen">0:00</span></div>
+          </div>
+          <div class="controls">
+            <button class="ctl" id="cPrev" title="Previous"></button>
+            <button class="ctl main" id="cPlay" title="Play / pause"></button>
+            <button class="ctl" id="cNext" title="Next"></button>
+          </div>
+        </div>
+
+        <div class="card cal" id="calCard">
+          <div class="cal-head"><span id="calMonth"></span><span class="cal-count" id="calCount"></span></div>
+          <div class="week" id="weekStrip"></div>
+          <div class="agenda" id="agenda"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ask: the island turns into a one-line input -->
+    <form class="layer ask" id="askForm" autocomplete="off">
+      <div class="ask-mark" id="askMark"></div>
+      <textarea id="input" rows="1" placeholder="Ask Sanctuary…" spellcheck="false"></textarea>
+      <button type="button" class="chip" id="btnNewChat" title="Start a fresh chat instead of continuing the last one">New chat</button>
+      <button type="submit" class="send" id="btnSend" title="Send (Enter)"></button>
+      <button type="button" class="icon-btn" id="btnAskClose" title="Back (Esc)"></button>
+    </form>
+  </div>
+  <i class="flare l"></i><i class="flare r"></i>
+</div>
+<script src="app.js"></script>
+<script src="notify.js"></script>
+</body>
+</html>

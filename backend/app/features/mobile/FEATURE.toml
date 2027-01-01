@@ -1,0 +1,18 @@
+# The phone: EDITH for iPhone pairs once, then talks only to /api/v1/mobile/*.
+#
+# `auth = "own"` is the one reason this plugin exists in the manifest at all: every other feature router is mounted behind
+# the dashboard's API token, and a phone holds a device token instead. main.py mounts an "own" router on the un-tokened
+# `api` router, so the phone still works when SANCTUARY_API_TOKEN is set; the device token (auth.py) is its own check.
+
+[[plugins]]
+name = "mobile"
+title = "EDITH on iPhone"
+summary = "Pairs iPhones and serves them a narrow, device-token facade: chats, messages, panels, terminals, one event stream and push notifications."
+tier = "extension"   # docs/55: off on a fresh install; an upgraded install keeps it on
+group = "Core"
+modules = ["models", "commands", "push"]
+install = "push:install"   # the push listener: notifies a phone that isn't watching when a chat finishes or needs you
+router = "router:routes"   # the phone's /mobile facade + the owner's /phones window (devices.py, behind the dashboard token)
+gate = true
+auth = "own"
+order = 25   # with the core plugins: the facade reads what the loop publishes, it owns nothing in the turn

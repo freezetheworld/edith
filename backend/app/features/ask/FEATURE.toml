@@ -1,0 +1,8 @@
+# The asking tools: the agent stops and puts a question to the person.
+
+[[plugins]]
+name = "tools.core"
+title = "Asking you"
+summary = "Lets the agent stop and ask you a question."
+group = "Tools"
+modules = ["tools"]

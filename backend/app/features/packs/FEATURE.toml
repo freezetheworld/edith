@@ -1,0 +1,16 @@
+# Capability packs: the packs the agent can unlock and writes for itself, pack scripts and MCP servers.
+
+[[plugins]]
+name = "tools.author"
+title = "Writing packs"
+summary = "Let the agent write new capability packs for itself."
+group = "Tools"
+modules = ["author"]
+
+[[plugins]]
+name = "packs"
+title = "Capability packs"
+summary = "Lists the packs the agent can unlock, and runs your pack scripts and connected MCP servers as tools."
+group = "Tools"
+caution = "The agent stops seeing the packs it can unlock, and your pack scripts and MCP tools disappear until it is back."
+modules = ["loader", "mcp"]   # the packs prompt section; scripts and MCP tools are adopted at runtime (agent/registry.py)

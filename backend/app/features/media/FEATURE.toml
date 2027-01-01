@@ -1,0 +1,8 @@
+# Images, video and voice.
+
+[[plugins]]
+name = "tools.media"
+title = "Images, video and voice"
+summary = "Look at images and video, generate them, and speak."
+group = "Tools"
+modules = ["tools"]

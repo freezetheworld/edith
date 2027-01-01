@@ -1,0 +1,21 @@
+# The two plugins every chat runs on: the live dashboard and the system prompt. Both are required.
+
+[[plugins]]
+name = "projector"
+title = "Live dashboard"
+summary = "Shows what the agent does on this dashboard as it happens."
+group = "Core"
+install = "agent.adapters.projection:setup"
+order = 10          # first: the dashboard sees every event before anything else reacts to it
+required = true
+
+[[plugins]]
+name = "context"
+title = "Instructions and memory"
+summary = "Gives the agent its charter, what it remembers and the project it is in."
+group = "Core"
+modules = ["agent.context"]   # the charter, memory and project prompt sections
+install = "agent.context:setup"
+needs = ["load_agent", "db"]
+order = 20
+required = true

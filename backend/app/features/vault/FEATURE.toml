@@ -1,0 +1,10 @@
+# The vault of markdown notes.
+
+[[plugins]]
+name = "tools.notes"
+title = "Vault notes"
+summary = "Read and write notes in the vault."
+group = "Tools"
+modules = ["tools"]
+router = "router:router"
+gate = false

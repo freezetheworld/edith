@@ -1,0 +1,20 @@
+# The YouTube player and its panel.
+
+[[plugins]]
+name = "tools.youtube"
+tier = "extension"  # docs/53 Phase 3: off until switched on
+title = "YouTube player"
+summary = "Play a YouTube video for you in its own panel. Provides the YouTube panel."
+group = "Tools"
+modules = ["tools"]
+router = "router:router"
+gate = true
+
+[[plugins.panels]]
+id = "youtube"
+title = "YouTube"
+summary = "the video the agent is playing for you — YouTube only"
+order = 70
+icon = "play"
+kind = "react:youtube"
+auto_open_on = ["play_youtube_video"]

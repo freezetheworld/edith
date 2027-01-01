@@ -1,0 +1,17 @@
+# Delegation to specialist agents, and the Agents panel that follows them.
+
+[[plugins]]
+name = "tools.delegate"
+title = "Crew"
+summary = "Hand work to specialist agents. Provides the Agents panel."
+group = "Tools"
+modules = ["delegate"]
+
+[[plugins.panels]]
+id = "agents"
+title = "Agents"
+summary = "the specialist agents this chat delegated to, with their progress"
+order = 60
+icon = "users"
+kind = "react:agents"
+auto_open_on = ["delegate"]

@@ -1,0 +1,15 @@
+# The shell: one plugin for Python and background processes, one for plain commands.
+
+[[plugins]]
+name = "tools.execute"
+title = "Python and background processes"
+summary = "Run Python snippets and keep long commands running."
+group = "Tools"
+modules = ["py_and_proc"]
+
+[[plugins]]
+name = "tools.system"
+title = "Shell"
+summary = "Run commands on this computer."
+group = "Tools"
+modules = ["shell_run"]

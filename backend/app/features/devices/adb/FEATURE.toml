@@ -1,0 +1,9 @@
+# Android devices over adb.
+
+[[plugins]]
+name = "tools.adb"
+tier = "extension"  # docs/53 Phase 3: off until switched on
+title = "Android"
+summary = "Operate Android devices over adb."
+group = "Tools"
+modules = ["tools"]

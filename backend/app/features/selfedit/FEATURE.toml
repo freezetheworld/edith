@@ -1,0 +1,11 @@
+# Self-edit: staged diffs to EDITH's own code and UI. The routes stay owner-facing but hide with the plugin.
+
+[[plugins]]
+name = "tools.selfedit"
+tier = "extension"  # docs/53 Phase 3: off until switched on
+title = "Self-edit"
+summary = "Stage and apply approved edits to EDITH's own code/UI as reviewable, reversible diffs."
+group = "Tools"
+modules = ["tools"]
+router = "router:router"
+gate = true

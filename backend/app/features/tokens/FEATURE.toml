@@ -1,0 +1,40 @@
+# Keeping what the model reads small: old results shrink, long chats summarise, repeats are pointed back.
+
+[[plugins]]
+name = "receipts"
+title = "Result receipts"
+summary = "Shrinks old tool results to one line in what the model reads. The full result stays retrievable."
+group = "Memory and tokens"
+modules = ["receipts"]
+install = "receipts:install"
+order = 50
+
+[[plugins]]
+name = "compress"
+title = "History summaries"
+summary = "Summarises older turns when a chat nears the model's limit. The log keeps everything."
+group = "Memory and tokens"
+modules = ["compress"]
+install = "compress:setup"
+needs = ["store"]
+order = 70
+
+[[plugins]]
+name = "dedupe"
+title = "No repeat lookups"
+summary = "Points the agent at a search or page it already fetched this turn, instead of running it again."
+group = "Safety and limits"
+modules = ["dedupe"]
+install = "dedupe:install"
+order = 100
+after = ["policy"]   # a call the safety check refused must never be reported as already done
+
+[[plugins]]
+name = "rereads"
+title = "Re-read cap"
+summary = "Stops the agent buying the same result back or re-reading the same file all turn; it is told to move on."
+group = "Safety and limits"
+modules = ["rereads"]
+install = "rereads:install"
+order = 110
+after = ["dedupe"]   # an identical repeat is stopped by dedupe; only a re-read reaches this one
