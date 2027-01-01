@@ -70,6 +70,8 @@ export function AboutView() {
           </p>
         </div>
         <div>
+          {/* a file download from the API, not a page: Link would try to route to it */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <Button onClick={() => setTimeout(about.reload, 1500)} render={<a href="/api/v1/vault/export" />} variant="outline">
             <DownloadIcon /> Download backup
           </Button>

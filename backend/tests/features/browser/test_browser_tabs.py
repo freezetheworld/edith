@@ -52,7 +52,7 @@ def cdp_browser(monkeypatch, tmp_path):
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
     proc = subprocess.Popen(
-        [exe, "--headless=new", f"--remote-debugging-port={port}", f"--user-data-dir={tmp_path / 'profile'}", "--no-first-run", "about:blank"],
+        [exe, "--headless=new", "--no-sandbox", f"--remote-debugging-port={port}", f"--user-data-dir={tmp_path / 'profile'}", "--no-first-run", "about:blank"],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )

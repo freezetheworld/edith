@@ -52,9 +52,9 @@ export function ModelPicker({ value, onChange, chip, answering, open: controlled
 
   if (!providers || providers.length === 0) {
     return (
-      <a className={chip} href="/settings/ai-providers">
+      <Link className={chip} href="/settings/ai-providers">
         Add a model
-      </a>
+      </Link>
     );
   }
 

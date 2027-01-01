@@ -540,7 +540,7 @@ function JobDetail({ job, runs, now, openRun, reload, close }: { job: Job; runs:
           {runs.map((r) => <RunRow active={false} key={r.session_id} onClick={() => openRun(r.session_id)} run={r} />)}
         </div>
       ) : (
-        <p className="px-4 pb-6 text-muted-foreground text-sm">This job hasn't run yet.</p>
+        <p className="px-4 pb-6 text-muted-foreground text-sm">This job hasn&apos;t run yet.</p>
       )}
       <div className="h-6" />
 
@@ -746,6 +746,8 @@ function Board({ open, close }: { open: boolean; close: () => void }) {
   // open on something useful: the next job to fire, else the latest run
   useEffect(() => {
     if (!data || pick.job !== null || pick.run !== null) return;
+    // picks a default once, after the data arrives
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (scheduled[0]) setPick({ job: scheduled[0].id, run: null, fromJob: false });
     else if (data.runs[0]) {
       setTab(finished.length ? "finished" : "runs");

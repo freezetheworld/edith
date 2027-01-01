@@ -44,7 +44,7 @@ test("no component knows the backend's address or port", () => {
   for (const { path, lines } of sources) {
     lines.forEach((line, i) => {
       if (!code(line) || line.includes("base_url")) return; // (a model provider's own address, such as local Ollama, is not the backend's)
-      if (/NEXT_PUBLIC_SANCTUARY|apiOrigin|wsOrigin|127\.0\.0\.1:\d|localhost:\d|:6666|:8100/.test(line)) bad.push(`${path}:${i + 1}: ${line.trim()}`);
+      if (/NEXT_PUBLIC_SANCTUARY(?!_(BUILD|COMMIT|DEPLOYED_AT))|apiOrigin|wsOrigin|127\.0\.0\.1:\d|localhost:\d|:6666|:8100/.test(line)) bad.push(`${path}:${i + 1}: ${line.trim()}`);
     });
   }
   assert.deepEqual(bad, [], "talk to /api/v1/... on the page's own origin; the proxy in next.config.ts reaches the backend");
